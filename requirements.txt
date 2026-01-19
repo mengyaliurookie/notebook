@@ -5,6 +5,7 @@ markdown
 python-multipart
 sqlalchemy
 passlib[bcrypt]
+bcrypt
 itsdangerous
 pymysql
 
