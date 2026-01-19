@@ -1,0 +1,251 @@
+:root {
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.12);
+  --link: #2563eb;
+  --accent: #0ea5e9;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  background: rgba(15, 23, 42, 0.06);
+  padding: 0.1rem 0.3rem;
+  border-radius: 6px;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(247, 248, 251, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.nav a {
+  margin-left: 1rem;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.nav-user {
+  margin-left: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nav-form {
+  display: inline;
+  margin-left: 1rem;
+}
+
+.linklike {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  opacity: 0.85;
+  cursor: pointer;
+  font: inherit;
+}
+
+.linklike:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+.site-footer {
+  margin: 3rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hero {
+  padding: 2rem 0 1rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+
+.post-list {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 1.2rem 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.form {
+  margin-top: 1rem;
+}
+
+.field {
+  display: block;
+  margin: 0.9rem 0;
+}
+
+.field span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.primary {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary:hover {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.post-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.3rem;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary {
+  margin: 0.7rem 0 0.9rem;
+}
+
+.read-more {
+  font-weight: 600;
+}
+
+.post {
+  padding: 2rem 0;
+}
+
+.post-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 2rem;
+}
+
+.post-body {
+  margin-top: 1.2rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+}
+
+.post-body h2,
+.post-body h3 {
+  margin-top: 1.6rem;
+}
+
+.post-body pre {
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.post-body th,
+.post-body td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.6rem;
+}
+
+.post-footer {
+  margin-top: 1.2rem;
+}
+

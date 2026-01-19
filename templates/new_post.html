@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}写文章 - Simple Blog{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>写文章</h1>
+    {% if error %}
+      <p class="muted">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="/admin/new" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <label class="field">
+        <span>标题</span>
+        <input name="title" value="{{ form.title or '' }}" required />
+      </label>
+      <label class="field">
+        <span>Slug（可选）</span>
+        <input name="slug" value="{{ form.slug or '' }}" />
+      </label>
+      <label class="field">
+        <span>摘要（可选）</span>
+        <input name="summary" value="{{ form.summary or '' }}" />
+      </label>
+      <label class="field">
+        <span>正文（Markdown）</span>
+        <textarea name="content_md" rows="14">{{ form.content_md or '' }}</textarea>
+      </label>
+      <button type="submit" class="primary">发布</button>
+    </form>
+  </section>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - Simple Blog{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>博客</h1>
+    <p class="muted">一个简单、可本地运行的博客示例。</p>
+  </section>
+
+  {% if posts %}
+    <section class="post-list">
+      {% for p in posts %}
+        <article class="card">
+          <h2 class="post-title"><a href="/post/{{ p.slug }}">{{ p.title }}</a></h2>
+          <div class="meta">{{ p.date }}</div>
+          {% if p.summary %}
+            <p class="summary">{{ p.summary }}</p>
+          {% endif %}
+          <a class="read-more" href="/post/{{ p.slug }}">阅读更多 →</a>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <p>还没有文章。把 Markdown 文件放到 <code>content/posts</code> 目录即可。</p>
+  {% endif %}
+{% endblock %}
+
