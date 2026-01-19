@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import secrets
 import hashlib
+import base64
 from typing import Optional
 
 from passlib.context import CryptContext
@@ -13,11 +14,12 @@ pwd_context = CryptContext(schemes=["bcrypt_sha256", "bcrypt"], deprecated=["bcr
 
 def hash_password(password: str) -> str:
     # 兜底逻辑：如果密码字节数超过 70，手动做一次 SHA256 预处理
-    # 这样传给底层 bcrypt 的永远是 64 字符的 hex 串，彻底绕过限制
+    # 使用 base64 编码摘要，确保传给 bcrypt 的字符安全且在 ASCII 范围内
     password_bytes = password.encode("utf-8")
     if len(password_bytes) > 70:
-        # 使用 sha256 生成 hex 摘要（64 字符），确保安全且不冲突
-        password = hashlib.sha256(password_bytes).hexdigest()
+        digest = hashlib.sha256(password_bytes).digest()
+        # base64 编码后长度约为 44 字符，远小于 72 限制
+        password = base64.b64encode(digest).decode('ascii')
     return pwd_context.hash(password)
 
 
@@ -29,7 +31,8 @@ def verify_password(password: str, password_hash: str) -> bool:
         if pwd_context.verify(password, password_hash):
             return True
         # 如果直接验证失败，再试预处理后的验证
-        password = hashlib.sha256(password_bytes).hexdigest()
+        digest = hashlib.sha256(password_bytes).digest()
+        password = base64.b64encode(digest).decode('ascii')
     
     return pwd_context.verify(password, password_hash)
 
